@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="800" height="800">
+  <defs>
+    <!-- Deep Blue -> Teal -> Green -->
+    <linearGradient id="flame-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="50%" stop-color="#14B8A6" />
+      <stop offset="100%" stop-color="#4CAF50" />
+    </linearGradient>
+
+    <!-- Thunder Graph (Pink -> Purple) -->
+    <linearGradient id="thunder-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDECEF" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+    
+    <radialGradient id="flash" cx="60%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="25%" stop-color="#A855F7" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- State 3: Peak Impact Glow -->
+    <filter id="impact-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feFlood flood-color="#A855F7" flood-opacity="0.8" result="glowColor" />
+      <feComposite in="glowColor" in2="blur" operator="in" result="glow" />
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Intense Background Flash originating from graph tip -->
+  <circle cx="60" cy="22" r="50" fill="url(#flash)" opacity="0.7" />
+
+  <!-- Crack-like energy effect behind logo -->
+  <path d="M 50 55 L 30 35 L 35 25 L 20 10 
+           M 50 55 L 65 35 L 55 25 L 70 0 
+           M 50 55 L 25 65 L 15 50
+           M 50 55 L 80 75 L 90 60" 
+        fill="none" 
+        stroke="#A855F7" 
+        stroke-width="1.5" 
+        stroke-linejoin="round"
+        opacity="0.6" />
+
+  <!-- Base Background Glow ring -->
+  <circle cx="50" cy="50" r="50" fill="#A855F7" opacity="0.15" filter="url(#impact-glow)" />
+
+  <!-- Outer Teardrop/Flame Shell -->
+  <path 
+    d="M 50 10 Q 85 45 85 65 A 35 35 0 0 1 15 65 Q 15 45 50 10 Z" 
+    fill="none" 
+    stroke="url(#flame-grad)" 
+    stroke-width="8" 
+    stroke-linejoin="round"
+    filter="url(#impact-glow)"
+  />
+  
+  <!-- Thunder/Lightning Graph Line Inside (Huge, Max Intensity) -->
+  <path 
+    d="M 30 80 L 65 45 L 45 45 L 75 10" 
+    fill="none" 
+    stroke="#FFFFFF" 
+    stroke-width="6" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+    filter="url(#impact-glow)"
+  />
+  <path 
+    d="M 30 80 L 65 45 L 45 45 L 75 10" 
+    fill="none" 
+    stroke="url(#thunder-grad)" 
+    stroke-width="10" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+    opacity="0.8"
+  />
+  
+  <!-- Massive burst at graph tip (now at 75, 10 instead of 60, 22) -->
+  <circle cx="75" cy="10" r="8" fill="#FFFFFF" filter="url(#impact-glow)" />
+  <circle cx="75" cy="10" r="15" fill="#A855F7" opacity="0.7" filter="url(#impact-glow)" />
+
+  <!-- Floating Particles / Sparks (Maximum intensity) -->
+  <path d="M 85 20 Q 90 20 90 15 Q 90 20 95 20 Q 90 20 90 25 Q 90 20 85 20 Z" fill="#FFFFFF" filter="url(#impact-glow)" />
+  <circle cx="90" cy="40" r="3" fill="#14B8A6" opacity="0.9" />
+  <circle cx="30" cy="15" r="3.5" fill="#FFFFFF" opacity="0.9" filter="url(#impact-glow)" />
+  <circle cx="15" cy="50" r="2.5" fill="#3B82F6" opacity="0.9" />
+</svg>
