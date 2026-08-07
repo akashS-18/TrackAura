@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="800" height="800">
+  <defs>
+    <!-- Deep Blue -> Teal -> Green -->
+    <linearGradient id="flame-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="50%" stop-color="#14B8A6" />
+      <stop offset="100%" stop-color="#4CAF50" />
+    </linearGradient>
+
+    <!-- Thunder Graph (Pink -> Purple) -->
+    <linearGradient id="thunder-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDECEF" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+    
+    <!-- State 1: Soft Calm Glow -->
+    <filter id="calm-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feFlood flood-color="#14B8A6" flood-opacity="0.3" result="glowColor" />
+      <feComposite in="glowColor" in2="blur" operator="in" result="glow" />
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Calm Aura Background -->
+  <circle cx="50" cy="55" r="40" fill="#14B8A6" opacity="0.05" filter="url(#calm-glow)" />
+
+  <!-- Outer Teardrop/Flame Shell -->
+  <path 
+    d="M 50 10 Q 85 45 85 65 A 35 35 0 0 1 15 65 Q 15 45 50 10 Z" 
+    fill="none" 
+    stroke="url(#flame-grad)" 
+    stroke-width="8" 
+    stroke-linejoin="round"
+    filter="url(#calm-glow)"
+  />
+  
+  <!-- Thunder/Lightning Graph Line Inside (Huge) -->
+  <path 
+    d="M 30 80 L 65 45 L 45 45 L 75 10" 
+    fill="none" 
+    stroke="url(#thunder-grad)" 
+    stroke-width="8" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+  />
+  <circle cx="75" cy="10" r="5" fill="#A855F7" />
+
+  <!-- Minimal spark -->
+  <path d="M 92 30 Q 95 30 95 25 Q 95 30 100 30 Q 95 30 95 35 Q 95 30 92 30 Z" fill="#4CAF50" opacity="0.8" />
+</svg>

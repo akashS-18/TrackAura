@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="800" height="800">
+  <defs>
+    <!-- Deep Blue -> Teal -> Green -->
+    <linearGradient id="flame-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="50%" stop-color="#14B8A6" />
+      <stop offset="100%" stop-color="#4CAF50" />
+    </linearGradient>
+
+    <!-- Thunder Graph (Pink -> Purple) -->
+    <linearGradient id="thunder-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDECEF" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+    
+    <!-- State 2: Medium Charging Glow -->
+    <filter id="charge-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feFlood flood-color="#4CAF50" flood-opacity="0.5" result="glowColor" />
+      <feComposite in="glowColor" in2="blur" operator="in" result="glow" />
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Expanded Aura Background -->
+  <circle cx="50" cy="55" r="42" fill="#4CAF50" opacity="0.1" filter="url(#charge-glow)" />
+
+  <!-- Radial energy waves behind -->
+  <g stroke="#14B8A6" stroke-width="1.5" opacity="0.4" stroke-linecap="round">
+    <line x1="50" y1="55" x2="50" y2="5" />
+    <line x1="50" y1="55" x2="85" y2="20" />
+    <line x1="50" y1="55" x2="100" y2="55" />
+    <line x1="50" y1="55" x2="85" y2="90" />
+    <line x1="50" y1="55" x2="50" y2="100" />
+    <line x1="50" y1="55" x2="15" y2="90" />
+    <line x1="50" y1="55" x2="0" y2="55" />
+    <line x1="50" y1="55" x2="15" y2="20" />
+  </g>
+
+  <!-- Pulse Rings -->
+  <path d="M 50 10 Q 85 45 85 65 A 35 35 0 0 1 15 65 Q 15 45 50 10 Z" fill="none" stroke="url(#flame-grad)" stroke-width="1" opacity="0.6" stroke-dasharray="4 6" transform="scale(1.1) translate(-4.5, -5)" />
+
+  <!-- Outer Teardrop/Flame Shell -->
+  <path 
+    d="M 50 10 Q 85 45 85 65 A 35 35 0 0 1 15 65 Q 15 45 50 10 Z" 
+    fill="none" 
+    stroke="url(#flame-grad)" 
+    stroke-width="8" 
+    stroke-linejoin="round"
+    filter="url(#charge-glow)"
+  />
+  
+  <!-- Thunder/Lightning Graph Line Inside (Huge) -->
+  <path 
+    d="M 30 80 L 65 45 L 45 45 L 75 10" 
+    fill="none" 
+    stroke="url(#thunder-grad)" 
+    stroke-width="9" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+    filter="url(#charge-glow)"
+  />
+  <circle cx="75" cy="10" r="6" fill="#A855F7" filter="url(#charge-glow)" />
+
+  <!-- Floating Particles -->
+  <path d="M 92 30 Q 95 30 95 25 Q 95 30 100 30 Q 95 30 95 35 Q 95 30 92 30 Z" fill="#4CAF50" />
+  <circle cx="20" cy="30" r="2.5" fill="#3B82F6" opacity="0.8"/>
+  <circle cx="80" cy="70" r="2" fill="#14B8A6" opacity="0.9"/>
+  <circle cx="35" cy="15" r="3" fill="#A855F7" opacity="0.7"/>
+</svg>

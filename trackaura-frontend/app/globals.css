@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #0B0F19;
+  --color-surface-card: #111827;
+  --color-surface-elevated: #1F2937;
+  --color-content-primary: #F9FAFB;
+  --color-content-secondary: #D1D5DB;
+  --color-content-muted: #9CA3AF;
+  --color-brand-green: #22C55E;
+  --color-brand-green-hover: #16A34A;
+  --color-border-soft: rgba(255, 255, 255, 0.08);
+
+  --background-image-gradient-brand: linear-gradient(to right, #22C55E, #16A34A);
+  --background-image-gradient-ai: linear-gradient(to bottom right, #111827, #1F2937);
+  --background-image-gradient-premium: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+
+  --shadow-ai-glow: 0 0 20px rgba(34, 197, 94, 0.15);
+  --shadow-premium-glow: 0 0 30px rgba(34, 197, 94, 0.1);
+
+  --animate-fade-in: fadeIn 0.3s ease-in-out;
+  --animate-slide-up: slideUp 0.4s ease-out;
+  --animate-pulse-slow: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseSlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+  }
+
+  /* Fire Loader Animations */
+  --animate-flame-outer: flameOuter 0.8s ease-in-out infinite alternate;
+  --animate-flame-inner: flameInner 0.6s ease-in-out infinite alternate-reverse;
+  --animate-spark-1: sparkShoot1 1.5s ease-out infinite;
+  --animate-spark-2: sparkShoot2 2s ease-out infinite 0.7s;
+  --animate-spark-3: sparkShoot3 1.2s ease-out infinite 0.3s;
+  --animate-float-subtle: floatSubtle 3s ease-in-out infinite;
+
+  @keyframes flameOuter {
+    0% { transform: rotate(-43deg) scale(0.95); border-radius: 50% 0% 50% 50%; }
+    50% { transform: rotate(-47deg) scale(1.05); border-radius: 50% 0% 50% 50%; }
+    100% { transform: rotate(-45deg) scale(1.00); border-radius: 50% 0% 50% 50%; }
+  }
+
+  @keyframes flameInner {
+    0% { transform: rotate(-46deg) scale(0.9); }
+    50% { transform: rotate(-44deg) scale(1.1); }
+    100% { transform: rotate(-45deg) scale(1.0); }
+  }
+
+  @keyframes sparkShoot1 {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-40px) translateX(15px) scale(0); opacity: 0; }
+  }
+
+  @keyframes sparkShoot2 {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-50px) translateX(-15px) scale(0); opacity: 0; }
+  }
+
+  @keyframes sparkShoot3 {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-30px) translateX(5px) scale(0); opacity: 0; }
+  }
+
+  @keyframes floatSubtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    25% { transform: translateY(-5px) translateX(2px); }
+    50% { transform: translateY(-10px) translateX(-2px); }
+    75% { transform: translateY(-5px) translateX(-4px); }
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border-soft, currentColor);
+  }
+}
+
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-content-primary);
+  --card: var(--color-surface-card);
+  --elevated: var(--color-surface-elevated);
+  --accent: var(--color-brand-green);
+  --accent-hover: var(--color-brand-green-hover);
+  --success: var(--color-brand-green);
+  --border: var(--color-border-soft);
+  --muted: var(--color-content-muted);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.checkbox-custom {
+  appearance: none;
+  background-color: transparent;
+  margin: 0;
+  font: inherit;
+  color: currentColor;
+  width: 1.5em;
+  height: 1.5em;
+  border: 2px solid var(--accent);
+  border-radius: 0.25em;
+  display: grid;
+  place-content: center;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.checkbox-custom::before {
+  content: "";
+  width: 0.85em;
+  height: 0.85em;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em white;
+  background-color: white;
+  transform-origin: center;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.checkbox-custom:checked {
+  background-color: var(--success);
+  border-color: var(--success);
+}
+
+.checkbox-custom:checked::before {
+  transform: scale(1);
+}
